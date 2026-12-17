@@ -1,3 +1,76 @@
 <!doctype html>
-<title>Review Replay</title>
-<p>Uploading the review desk.</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review Replay</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Review Replay home"><span class="brand-mark" aria-hidden="true">↺</span> Review Replay</a>
+      <span id="engine" class="pill">Loading workspace</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Ticket review</h1>
+        <p>Label support tickets using rulings from earlier reviews.</p>
+      </div>
+      <div class="session-tools">
+        <span id="session-label">Session 01</span>
+        <button id="new-session" class="secondary" type="button">New session</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <aside class="queue" aria-labelledby="queue-title">
+        <h2 id="queue-title">Sample tickets</h2>
+        <div id="queue"></div>
+        <button id="new-run" class="text-button" type="button">Start fresh demo</button>
+      </aside>
+      <article class="card ticket">
+        <header class="card-header">
+          <h2>Ticket details</h2>
+          <label class="version">Guideline <select id="version"></select></label>
+        </header>
+        <div class="ticket-body">
+          <span id="ticket-id" class="mono"></span>
+          <h3 id="ticket-title"></h3>
+          <blockquote id="ticket-text"></blockquote>
+          <dl><dt>Account notes</dt><dd id="ticket-facts"></dd></dl>
+          <button id="review" type="button">Review ticket</button>
+        </div>
+      </article>
+      <article class="card decision">
+        <header class="card-header"><h2>Recommendation</h2><span id="outcome" class="pill" hidden></span></header>
+        <div class="decision-body">
+          <p id="empty-result">Review a ticket to see the suggested label and any ruling it used.</p>
+          <div id="result" hidden>
+            <p id="result-label" class="result-label"></p>
+            <p id="result-reason"></p>
+            <div id="comparison" class="comparison" hidden></div>
+            <div id="source" class="source" hidden>
+              <h3>Ruling used</h3>
+              <p id="source-ticket" class="mono"></p>
+              <p id="source-text"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+      <section class="card correction" aria-labelledby="correction-title">
+        <header class="card-header"><h2 id="correction-title">Record a reviewer ruling</h2></header>
+        <form id="ruling-form">
+          <label>Approved label <select id="label" required><option value="">Choose a label</option></select></label>
+          <label>Why this label applies <textarea id="reason" minlength="10" maxlength="500" rows="2" required placeholder="Record the rule another reviewer should use."></textarea></label>
+          <div class="actions"><button type="submit" class="secondary">Save ruling</button><button type="button" id="example" class="text-button" hidden>Use example ruling</button></div>
+        </form>
+      </section>
+    </div>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+</body>
+</html>
+
