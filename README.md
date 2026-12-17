@@ -1,4 +1,4 @@
-# Review Replay
+﻿# Review Replay
 
 Review Replay suggests labels for support tickets. A reviewer can save a correction under the current labeling guideline. On the next ticket, the app checks for earlier rulings with the same case condition and guideline version, then shows the ruling behind its suggestion.
 
@@ -30,4 +30,9 @@ The app sends reviewer rulings to Hindsight using [retain](https://docs.hindsigh
 The three sample tickets include their account facts and case conditions. The baseline label is fixed so the demo isolates the effect of memory. The app uses a small decision engine to apply the recalled ruling. It has no ticket ingest or customer-data connection.
 
 Run `npm test` to check how rulings carry over, how guideline versions stay isolated, and how the Hindsight request and response are handled.
+
+
+## Groq explanations
+
+Set `GROQ_API_KEY` in the server environment to generate a concise explanation with Groq and GPT-OSS 120B. Ticket text, account facts, and the decision are sent to Groq. The decision and its source remain subject to the review rules above. Without the key, the app uses the original explanation.
 
